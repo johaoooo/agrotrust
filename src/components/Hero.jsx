@@ -32,21 +32,19 @@ export default function Hero() {
   const [cornerImage1, setCornerImage1] = useState(cornerImages[0]);
   const [cornerImage2, setCornerImage2] = useState(cornerImages[1]);
 
-  // Positions avec plus d'espace pour les grandes images
+  // Positions
   const cornerPositions = {
-    'top-right': { top: -40, right: -40, bottom: 'auto', left: 'auto' },
-    'top-left': { top: -40, left: -40, bottom: 'auto', right: 'auto' },
-    'bottom-right': { bottom: -40, right: -40, top: 'auto', left: 'auto' },
-    'bottom-left': { bottom: -40, left: -40, top: 'auto', right: 'auto' },
-    'middle-right': { top: '50%', right: -40, transform: 'translateY(-50%)', bottom: 'auto', left: 'auto' },
-    'middle-left': { top: '50%', left: -40, transform: 'translateY(-50%)', bottom: 'auto', right: 'auto' },
-    'top-center': { top: -40, left: '50%', transform: 'translateX(-50%)', bottom: 'auto', right: 'auto' },
-    'bottom-center': { bottom: -40, left: '50%', transform: 'translateX(-50%)', top: 'auto', right: 'auto' }
+    'top-right': { top: -30, right: -30, bottom: 'auto', left: 'auto' },
+    'top-left': { top: -30, left: -30, bottom: 'auto', right: 'auto' },
+    'bottom-right': { bottom: -30, right: -30, top: 'auto', left: 'auto' },
+    'bottom-left': { bottom: -30, left: -30, top: 'auto', right: 'auto' },
+    'middle-right': { top: '50%', right: -30, transform: 'translateY(-50%)', bottom: 'auto', left: 'auto' },
+    'middle-left': { top: '50%', left: -30, transform: 'translateY(-50%)', bottom: 'auto', right: 'auto' },
   };
 
-  // Rotation des positions et changement d'images
+  // Rotation des positions
   useEffect(() => {
-    const corners = ['top-right', 'top-left', 'bottom-right', 'bottom-left', 'middle-right', 'middle-left', 'top-center', 'bottom-center'];
+    const corners = ['top-right', 'top-left', 'bottom-right', 'bottom-left', 'middle-right', 'middle-left'];
     
     const interval = setInterval(() => {
       let newCorner1 = corners[Math.floor(Math.random() * corners.length)];
@@ -64,7 +62,7 @@ export default function Hero() {
       
       setCornerImage1(randomImage1);
       setCornerImage2(randomImage2);
-    }, 5000);
+    }, 6000);
     
     return () => clearInterval(interval);
   }, []);
@@ -89,41 +87,31 @@ export default function Hero() {
     <div className="relative min-h-[calc(100vh-64px)] overflow-hidden bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           
           {/* Texte à gauche */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
+            className="pt-0 md:pt-8"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-green-600 to-emerald-600 text-white px-4 py-2 rounded-full mb-6 shadow-lg"
-            >
-              <Sparkles className="w-4 h-4" />
-              <span className="text-sm font-medium">Agriculture connectée au Bénin</span>
-              <Zap className="w-4 h-4" />
-            </motion.div>
-
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
+              transition={{ delay: 0.2 }}
               className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight"
             >
               Cultivez votre avenir avec{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-600">
-                AgroTrust
+                Glégbé
               </span>
             </motion.h1>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
+              transition={{ delay: 0.3 }}
               className="text-lg text-gray-600 dark:text-gray-300 mb-8 leading-relaxed"
             >
               La première plateforme qui connecte les agriculteurs béninois aux marchés, 
@@ -133,7 +121,7 @@ export default function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
+              transition={{ delay: 0.4 }}
               className="flex flex-wrap gap-4"
             >
               <Link
@@ -153,29 +141,16 @@ export default function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Section image principale */}
+          {/* Section image principale - BEAUCOUP PLUS LARGE */}
           <motion.div
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
             className="relative flex justify-center"
           >
-            <div className="relative">
-              {/* Cercle décoratif animé */}
-              <motion.div
-                animate={{ 
-                  scale: [1, 1.05, 1],
-                  rotate: [0, 360]
-                }}
-                transition={{ 
-                  scale: { duration: 5, repeat: Infinity, ease: "easeInOut" },
-                  rotate: { duration: 25, repeat: Infinity, ease: "linear" }
-                }}
-                className="absolute -inset-12 rounded-full bg-gradient-to-r from-green-300/15 to-emerald-300/15 blur-2xl"
-              />
-
-              {/* Cadre principal */}
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white dark:border-gray-700 w-full max-w-sm mx-auto">
+            <div className="relative w-full">
+              {/* Cadre principal - plus large */}
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white dark:border-gray-700 w-full max-w-lg mx-auto">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentImageIndex}
@@ -187,7 +162,7 @@ export default function Hero() {
                     <img
                       src={slideshowImages[currentImageIndex].src}
                       alt={slideshowImages[currentImageIndex].alt}
-                      className="w-full h-[300px] md:h-[350px] object-cover"
+                      className="w-full h-[320px] md:h-[380px] object-cover"
                     />
                     
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/5 to-transparent"></div>
@@ -204,11 +179,6 @@ export default function Hero() {
                     </motion.div>
                   </motion.div>
                 </AnimatePresence>
-
-                {/* Effet de brillance */}
-                <div className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-500 pointer-events-none">
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full hover:translate-x-full transition-transform duration-1000 ease-out"></div>
-                </div>
 
                 {/* Navigation */}
                 <button
@@ -240,10 +210,10 @@ export default function Hero() {
                 </div>
               </div>
 
-              {/* Grande image 1 - style polaroid */}
+              {/* Petite image 1 */}
               <motion.div
                 key={`${activeCorner1}-${cornerImage1}`}
-                initial={{ opacity: 0, scale: 0.6 }}
+                initial={{ opacity: 0, scale: 0.7 }}
                 animate={{ 
                   opacity: 1, 
                   scale: 1,
@@ -254,29 +224,25 @@ export default function Hero() {
                   transform: cornerPositions[activeCorner1]?.transform || 'none'
                 }}
                 transition={{ 
-                  duration: 0.8, 
+                  duration: 0.6, 
                   type: "spring", 
-                  stiffness: 350,
-                  damping: 30
+                  stiffness: 400,
+                  damping: 28
                 }}
-                whileHover={{ scale: 1.08, rotate: 3, zIndex: 30 }}
-                className="absolute w-40 h-40 md:w-56 md:h-56 rounded-2xl overflow-hidden shadow-2xl border-4 border-white dark:border-gray-800 cursor-pointer z-20"
+                whileHover={{ scale: 1.1, zIndex: 30 }}
+                className="absolute w-32 h-32 md:w-40 md:h-40 rounded-xl overflow-hidden shadow-xl border-3 border-white dark:border-gray-800 cursor-pointer z-20"
               >
                 <img
                   src={cornerImage1}
                   alt="Culture"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
-                <div className="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-xs text-center py-1">
-                  Culture béninoise
-                </div>
               </motion.div>
 
-              {/* Grande image 2 - style polaroid */}
+              {/* Petite image 2 */}
               <motion.div
                 key={`${activeCorner2}-${cornerImage2}`}
-                initial={{ opacity: 0, scale: 0.6 }}
+                initial={{ opacity: 0, scale: 0.7 }}
                 animate={{ 
                   opacity: 1, 
                   scale: 1,
@@ -287,23 +253,19 @@ export default function Hero() {
                   transform: cornerPositions[activeCorner2]?.transform || 'none'
                 }}
                 transition={{ 
-                  duration: 0.8, 
+                  duration: 0.6, 
                   type: "spring", 
-                  stiffness: 350,
-                  damping: 30
+                  stiffness: 400,
+                  damping: 28
                 }}
-                whileHover={{ scale: 1.08, rotate: -3, zIndex: 30 }}
-                className="absolute w-40 h-40 md:w-56 md:h-56 rounded-2xl overflow-hidden shadow-2xl border-4 border-white dark:border-gray-800 cursor-pointer z-20"
+                whileHover={{ scale: 1.1, zIndex: 30 }}
+                className="absolute w-32 h-32 md:w-40 md:h-40 rounded-xl overflow-hidden shadow-xl border-3 border-white dark:border-gray-800 cursor-pointer z-20"
               >
                 <img
                   src={cornerImage2}
                   alt="Récolte"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
-                <div className="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-xs text-center py-1">
-                  Récolte abondante
-                </div>
               </motion.div>
             </div>
           </motion.div>
